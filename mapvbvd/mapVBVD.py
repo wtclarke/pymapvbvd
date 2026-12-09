@@ -112,8 +112,7 @@ def loop_mdh_read(fid, version, Nscans, scan, measOffset, measLength, print_prog
 
             # ok, look closer if really all *4* bytes are 0
             data_u8[3] = get_bit(data_u8[3], 0)  # ubit24: keep only 1 bit from the 4th byte
-            tmp = data_u8[0:4]
-            tmp.dtype = np.uint32
+            tmp = data_u8[0:4].view(np.uint32)
             ulDMALength = tmp.item()
 
             if (ulDMALength == 0) or (bitMask & bit_0):
@@ -126,8 +125,7 @@ def loop_mdh_read(fid, version, Nscans, scan, measOffset, measLength, print_prog
 
         if bitMask & bit_5:  # MDH_SYNCDATA
             data_u8[3] = get_bit(data_u8[3], 0)  # ubit24: keep only 1 bit from the 4th byte
-            tmp = data_u8[0:4]
-            tmp.dtype = np.uint32
+            tmp = data_u8[0:4].view(np.uint32)
             ulDMALength = tmp.item()
             cPos = cPos + ulDMALength
             continue
@@ -194,12 +192,9 @@ def evalMDH(mdh_blob, version):
     ulPCI_rx = set_bit(np.int16(ulPCI_rx), 8, False)
     mdh_blob[3, :] = get_bit(mdh_blob[3, :], 1)  # ubit24: keep only 1 bit from the 4th byte
 
-    data_uint32 = np.ascontiguousarray(mdh_blob[0:76, :].transpose())
-    data_uint32.dtype = np.uint32
-    data_uint16 = np.ascontiguousarray(mdh_blob[28:, :].transpose())
-    data_uint16.dtype = np.uint16
-    data_single = np.ascontiguousarray(mdh_blob[68:, :].transpose())
-    data_single.dtype = np.single
+    data_uint32 = np.ascontiguousarray(mdh_blob[0:76, :].transpose()).view(np.uint32)
+    data_uint16 = np.ascontiguousarray(mdh_blob[28:, :].transpose()).view(np.uint16)
+    data_single = np.ascontiguousarray(mdh_blob[68:, :].transpose()).view(np.single)
 
     @dataclass
     class MDH:  # byte pos

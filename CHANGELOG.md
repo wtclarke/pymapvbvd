@@ -1,5 +1,9 @@
 This document contains the pymapvbvd release history in reverse chronological order.
 
+0.7.2 (Wednesday 9th December 2026)
+-----------------------------------
+- Fixed numpy 2.5+ deprecation warning for setting array's datatype.
+
 0.7.1 (Tuesday 17th November 2026)
 ----------------------------------
 - Fixed parsing of Twix headers in non-Unix-style EOL characters (see [Issue #50](https://github.com/wtclarke/pymapvbvd/issues/50))
